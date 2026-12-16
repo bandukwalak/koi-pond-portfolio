@@ -50,6 +50,8 @@
 
 @keyframes shimmer { to { background-position: 260px 170px, 500px 320px; } }
 
+.current { stroke-dasharray: 60 140; }
+
 /* Pause motion button and reduced-motion visitors */
 .motion-paused .shimmer { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
