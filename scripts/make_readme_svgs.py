@@ -135,8 +135,8 @@ def pad_card(fname, kicker, title, blurb, tags, delay, kind):
     w = h = 340; c = 170
     t_lines, b_lines = wrap(title, 16), wrap(blurb, 24)
     y = c - 46 - (len(t_lines) - 1) * 14 - (len(b_lines) - 2) * 9
-    parts = [f'<text x="{c}" y="{y}" text-anchor="middle" fill="#0f3b42" font-family="{SANS}" font-weight="700" font-size="12" letter-spacing="1">{escape(kicker.upper())}</text>']
-    y += 34
+    parts = []
+    y += 24
     for ln in t_lines:
         parts.append(f'<text x="{c}" y="{y}" text-anchor="middle" fill="#061d21" font-family="{SERIF}" font-style="italic" font-size="28">{escape(ln)}</text>'); y += 30
     y += 2
@@ -164,17 +164,15 @@ skills = [
     ("Workflows", ["Git", "Reproducible pipelines", "Missing data", "Outlier detection"]),
     ("Visualization", ["ggplot2", "Quarto", "Clinical reporting"]),
 ]
-W, H = 1200, 430
-sk = [water(W, H, 20),
-      f'<text x="44" y="58" fill="#a9d6d0" font-family="{SANS}" font-weight="700" font-size="15" letter-spacing="2">TECHNICAL SKILLS</text>',
-      f'<text x="44" y="106" fill="#f1ede5" font-family="{SERIF}" font-style="italic" font-size="42">What blooms here.</text>']
+W, H = 1200, 330
+sk = [water(W, H, 20)]
 colw = (W - 88) / 5
 for i, (cat, tools) in enumerate(skills):
     x = 44 + colw * i + colw / 2
-    sk.append(f'<rect x="{x - colw/2 + 8:.0f}" y="132" width="{colw - 16:.0f}" height="270" rx="22" fill="#061d21" fill-opacity="0.5"/>')
-    sk.append(f'<use href="#lotus" transform="translate({x - 30:.0f},146) scale(0.5)"/>')
-    sk.append(f'<text x="{x:.0f}" y="222" text-anchor="middle" fill="#f2b1c1" font-family="{SERIF}" font-style="italic" font-size="26">{escape(cat)}</text>')
-    yy = 258
+    sk.append(f'<rect x="{x - colw/2 + 8:.0f}" y="30" width="{colw - 16:.0f}" height="270" rx="22" fill="#061d21" fill-opacity="0.5"/>')
+    sk.append(f'<use href="#lotus" transform="translate({x - 30:.0f},44) scale(0.5)"/>')
+    sk.append(f'<text x="{x:.0f}" y="120" text-anchor="middle" fill="#f2b1c1" font-family="{SERIF}" font-style="italic" font-size="26">{escape(cat)}</text>')
+    yy = 156
     for t in tools:
         tw = 26 + len(t) * 8.4
         sk.append(f'<rect x="{x - tw/2:.0f}" y="{yy - 18}" width="{tw:.0f}" height="27" rx="13.5" fill="#f1ede5"/>')
@@ -183,17 +181,15 @@ for i, (cat, tools) in enumerate(skills):
 save("skills-lotus.svg", svg(W, H, "".join(sk), "Technical skills: " + "; ".join(f"{c}: {', '.join(t)}" for c, t in skills)))
 
 # ---------------- Education ----------------
-W, H = 1200, 344
-ed = [water(W, H, 20),
-      f'<text x="44" y="58" fill="#a9d6d0" font-family="{SANS}" font-weight="700" font-size="15" letter-spacing="2">EDUCATION</text>',
-      f'<text x="44" y="106" fill="#f1ede5" font-family="{SERIF}" font-style="italic" font-size="42">Stepping stones.</text>']
+W, H = 1200, 240
+ed = [water(W, H, 20)]
 def stone(x, y, kicker, title, subs):
     shape = f'<path d="M{x},{y+64} C{x},{y+12} {x+80},{y-4} {x+260},{y} C{x+440},{y+6} {x+520},{y+40} {x+510},{y+86} C{x+500},{y+160} {x+400},{y+184} {x+240},{y+180} C{x+90},{y+176} {x},{y+144} {x},{y+64} Z" fill="url(#stoneFill)" filter="url(#soft)"/>'
     return (shape + f'<text x="{x+50}" y="{y+50}" fill="#165a60" font-family="{SANS}" font-weight="700" font-size="13" letter-spacing="1">{escape(kicker.upper())}</text>'
             f'<text x="{x+50}" y="{y+92}" fill="#061d21" font-family="{SERIF}" font-style="italic" font-size="34">{escape(title)}</text>'
             + "".join(f'<text x="{x+50}" y="{y+118+i*22}" fill="#0c3238" font-family="{SANS}" font-weight="500" font-size="16">{escape(s)}</text>' for i, s in enumerate(subs)))
-ed.append(stone(50, 136, "Virginia Commonwealth University · Dec 2026", "B.S. Bioinformatics", ["Genomic Sciences track · GPA 3.7", "Minors: Biology, Chemistry, Data Science"]))
-ed.append(stone(630, 136, "Georgetown University · Starts Jan 2027", "M.S. Bioinformatics", ["Incoming master's student"]))
+ed.append(stone(50, 28, "Virginia Commonwealth University · Dec 2026", "B.S. Bioinformatics", ["Genomic Sciences track · GPA 3.7", "Minors: Biology, Chemistry, Data Science"]))
+ed.append(stone(630, 28, "Georgetown University · Starts Jan 2027", "M.S. Bioinformatics", ["Incoming master's student"]))
 save("education-stones.svg", svg(W, H, "".join(ed), "Education: B.S. Bioinformatics, Virginia Commonwealth University, Dec 2026, Genomic Sciences track, GPA 3.7, minors in Biology, Chemistry and Data Science. M.S. Bioinformatics at Georgetown University, starting January 2027."))
 
 # ---------------- Divider ----------------
