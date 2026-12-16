@@ -8,7 +8,8 @@
   <link rel="icon" href="assets/koi-favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Avant Garde Gothic and Cooper BT are used when installed; Questrial and a soft Fraunces are the free lookalikes -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Questrial&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="dist/styles.css" />
 </head>
 <body class="overflow-x-hidden">
@@ -118,10 +119,33 @@
     </nav>
   </header>
 
-  <main id="top">
+  <div id="smooth-wrapper">
+  <div id="smooth-content" class="relative">
+  <!-- One continuous pond behind every section -->
+  <div class="pond-bg pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+    <div class="caustics absolute -inset-x-28 inset-y-0 opacity-60" data-drift></div>
+    <svg id="currents" class="absolute inset-0 h-full w-full" viewBox="0 0 100 1000" preserveAspectRatio="none">
+      <g fill="none" stroke="#cfe6d8" stroke-linecap="round">
+        <path class="current" vector-effect="non-scaling-stroke" d="M18,0 C30,80 6,160 20,250 S40,400 16,520 S4,700 26,820 S34,930 20,1000" stroke-opacity="0.10" stroke-width="2" />
+        <path class="current" vector-effect="non-scaling-stroke" d="M82,0 C70,90 94,190 78,300 S62,440 86,560 S96,720 74,840 S66,950 80,1000" stroke-opacity="0.10" stroke-width="2" />
+        <path class="current" vector-effect="non-scaling-stroke" d="M50,0 C58,110 40,230 54,350 S66,520 46,640 S36,820 56,1000" stroke-opacity="0.06" stroke-width="3" />
+        <path class="current" vector-effect="non-scaling-stroke" d="M34,0 C42,70 26,150 38,260 S52,430 30,560 S22,760 40,880 S44,960 36,1000" stroke-opacity="0.07" stroke-width="1.5" />
+        <path class="current" vector-effect="non-scaling-stroke" d="M66,0 C58,100 74,210 62,330 S48,500 70,620 S80,800 60,1000" stroke-opacity="0.07" stroke-width="1.5" />
+      </g>
+    </svg>
+    <svg class="absolute -left-10 top-[33%] h-40 w-40 rotate-12 opacity-50" viewBox="0 0 200 200"><use href="#lilypad" /></svg>
+    <svg class="absolute -right-12 top-[48%] h-52 w-52 -rotate-45 opacity-40" viewBox="0 0 200 200"><use href="#lilypad" /></svg>
+    <svg class="absolute left-[6%] top-[66%] h-24 w-24 rotate-90 opacity-40" viewBox="0 0 200 200"><use href="#lilypad" /></svg>
+    <svg class="absolute right-[8%] top-[82%] h-32 w-32 opacity-35" viewBox="0 0 200 200"><use href="#lilypad" /></svg>
+  </div>
+  <!-- A koi that swims down the pond as you scroll -->
+  <svg id="guideKoi" class="pointer-events-none absolute left-0 top-0 z-20 h-[56px] w-[140px] overflow-visible" viewBox="-70 -28 140 56" aria-hidden="true">
+    <g class="koi-inner"><use href="#koi-tail" class="koi-tail" width="120" height="48" x="-60" y="-24" /><use href="#koi-kohaku" width="120" height="48" x="-60" y="-24" /></g>
+  </svg>
+
+  <main id="top" class="relative z-10">
     <!-- HERO: the pond -->
-    <section id="pond" class="water relative h-[100svh] min-h-[560px] overflow-hidden" aria-label="Koi pond">
-      <div class="caustics absolute -inset-[20%]" data-drift></div>
+    <section id="pond" class="relative h-[100svh] min-h-[560px] overflow-hidden" aria-label="Koi pond">
 
       <svg id="pondSvg" class="absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <!-- swim paths -->
@@ -155,7 +179,7 @@
       <div id="ripples" class="absolute inset-0"></div>
 
       <div class="pointer-events-none relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-center px-4 sm:px-8">
-        <p class="hero-line mb-4 text-xs uppercase tracking-[0.35em] text-pond-200 sm:text-sm">Bioinformatics · Genomics · Clinical data</p>
+        <p class="hero-line mb-4 text-sm tracking-[0.2em] text-pond-200 sm:text-base">bioinformatics · genomics · clinical data</p>
         <h1 class="hero-line font-display text-5xl font-semibold leading-[0.95] text-stone-light sm:text-7xl md:text-8xl">Khadeeja<br /><em class="font-medium text-lotus">Bandukwala</em></h1>
         <p class="hero-line mt-6 max-w-md text-base text-stone-light/85 sm:text-lg">Bioinformatics M.S. candidate at Georgetown University, turning biological and clinical data into reproducible insight.</p>
         <p class="hero-line mt-10 text-sm text-pond-200">Tap the water · scroll to wade in ↓</p>
@@ -163,8 +187,8 @@
     </section>
 
     <!-- ABOUT: the stone ledge -->
-    <section id="about" class="stone-ledge relative text-pond-900">
-      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-8 md:grid-cols-[1fr_1.4fr] md:py-28">
+    <section id="about" class="relative px-4 py-16 sm:px-8 md:py-24">
+      <div class="slab stone-ledge mx-auto grid max-w-6xl gap-10 rounded-[2.5rem_4rem_3rem_5rem/3rem_2.5rem_4.5rem_3rem] px-6 py-14 text-pond-900 shadow-[0_30px_60px_rgba(3,14,11,0.55)] sm:px-12 md:grid-cols-[1fr_1.4fr] md:py-20">
         <div class="reveal">
           <p class="text-xs uppercase tracking-[0.3em] text-pond-600">About me</p>
           <h2 class="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">Data that moves<br />like water.</h2>
@@ -178,8 +202,7 @@
     </section>
 
     <!-- PROJECTS: lily pads on the water -->
-    <section id="projects" class="water relative overflow-hidden py-24 md:py-32">
-      <div class="caustics absolute -inset-[20%] opacity-70" data-drift></div>
+    <section id="projects" class="relative py-24 md:py-32">
       <div class="relative mx-auto max-w-6xl px-4 sm:px-8">
         <div class="reveal mb-14 max-w-xl">
           <p class="text-xs uppercase tracking-[0.3em] text-pond-200">Projects</p>
@@ -217,7 +240,7 @@
                 <span class="text-[11px] uppercase tracking-[0.2em] text-pond-700">STAT 421</span>
                 <span class="mt-1 font-display text-2xl font-semibold leading-tight">Insurance Charge Prediction</span>
                 <span class="mt-2 text-sm leading-snug text-pond-800">Multiple linear regression vs. XGBoost with cross-validation</span>
-                <span class="mt-2 text-xs font-bold text-pond-900">Python · statsmodels · scikit-learn</span>
+                <span class="mt-2 text-xs font-bold text-pond-900">Python · statsmodels · XGBoost</span>
               </span>
             </a>
           </li>
@@ -246,9 +269,7 @@
     </section>
 
     <!-- SKILLS: lotus blossoms -->
-    <section id="skills" class="relative overflow-hidden bg-pond-900 py-24 md:py-32">
-      <svg class="pointer-events-none absolute -right-16 top-10 h-64 w-64 opacity-25" viewBox="0 0 200 200" aria-hidden="true"><use href="#lilypad" /></svg>
-      <svg class="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rotate-45 opacity-20" viewBox="0 0 200 200" aria-hidden="true"><use href="#lilypad" /></svg>
+    <section id="skills" class="relative py-24 md:py-32">
       <div class="relative mx-auto max-w-6xl px-4 sm:px-8">
         <div class="reveal mb-14 max-w-xl">
           <p class="text-xs uppercase tracking-[0.3em] text-pond-200">Technical skills</p>
@@ -285,7 +306,7 @@
     </section>
 
     <!-- EDUCATION: stepping stones -->
-    <section id="education" class="water relative overflow-hidden py-24 md:py-32">
+    <section id="education" class="relative py-24 md:py-32">
       <div class="relative mx-auto max-w-6xl px-4 sm:px-8">
         <div class="reveal mb-14 max-w-xl">
           <p class="text-xs uppercase tracking-[0.3em] text-pond-200">Education</p>
@@ -307,8 +328,8 @@
     </section>
 
     <!-- CONTACT: the far bank -->
-    <section id="contact" class="stone-ledge text-pond-900">
-      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-8 md:py-28">
+    <section id="contact" class="relative px-4 pb-10 pt-16 sm:px-8 md:pt-24">
+      <div class="slab stone-ledge mx-auto max-w-6xl rounded-[4rem_2.5rem_5rem_3rem/2.5rem_4rem_3rem_4.5rem] px-6 py-14 text-pond-900 shadow-[0_30px_60px_rgba(3,14,11,0.55)] sm:px-12 md:py-20">
         <p class="reveal text-xs uppercase tracking-[0.3em] text-pond-600">Contact</p>
         <h2 class="reveal mt-3 font-display text-4xl font-semibold sm:text-6xl">Come sit by the pond.</h2>
         <p class="reveal mt-4 max-w-lg text-lg text-pond-800">Open to research collaborations, internships and roles in bioinformatics, clinical data science and genomics.</p>
@@ -318,13 +339,16 @@
           <li><a class="inline-flex items-center gap-2 rounded-full border-2 border-pond-900 px-6 py-3 hover:bg-pond-900 hover:text-stone-light" href="https://github.com/bandukwalak" target="_blank" rel="noopener">GitHub</a></li>
         </ul>
       </div>
-      <p class="pb-8 text-center text-xs text-pond-600">Built with Tailwind CSS and GSAP · hosted on Vercel</p>
+      <p class="pt-10 text-center text-xs text-pond-200/70">Built with Tailwind CSS and GSAP · hosted on Vercel</p>
     </section>
   </main>
+  </div>
+  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/MotionPathPlugin.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
