@@ -3,58 +3,57 @@
 @tailwind utilities;
 
 @layer base {
-  body { @apply bg-pond-900 text-stone-light font-body antialiased; }
-  /* Soft, rounded Fraunces stands in for Cooper BT; ignored when the real font is installed */
-  .font-display { font-variation-settings: "SOFT" 100, "WONK" 0; }
-  ::selection { background: #e9a3b5; color: #0b241f; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-pond-900 text-stone-light font-body font-medium antialiased; }
+  h1, h2, h3 { @apply font-display italic font-normal; letter-spacing: 0.005em; }
+  ::selection { background: #f5b331; color: #08262b; }
+  :focus-visible { outline: 3px solid #f5b331; outline-offset: 3px; }
 }
 
 @layer components {
-  /* One continuous pond: painterly pools of light repeat down the whole page */
+  /* Clear teal water, deepest in the middle like the reference pond */
+  .pond-water {
+    background:
+      radial-gradient(60% 55% at 50% 45%, rgba(22, 90, 96, 0.55), transparent 75%),
+      radial-gradient(35% 30% at 25% 20%, rgba(47, 138, 140, 0.35), transparent 70%),
+      radial-gradient(40% 35% at 75% 80%, rgba(47, 138, 140, 0.25), transparent 70%),
+      linear-gradient(180deg, #0c3238 0%, #0a2c31 50%, #08262b 100%);
+  }
+  /* The rest of the page: the same water, continuing quietly */
   .pond-bg {
     background:
-      radial-gradient(45% 420px at 18% 260px, rgba(63, 143, 120, 0.32), transparent 70%),
-      radial-gradient(40% 380px at 82% 820px, rgba(31, 90, 75, 0.55), transparent 70%),
-      radial-gradient(50% 360px at 35% 1350px, rgba(63, 143, 120, 0.18), transparent 70%),
-      linear-gradient(180deg, #11342c 0%, #0d2b24 35%, #0b241f 70%, #0d2b24 100%);
-    background-size: 100% 1600px, 100% 1600px, 100% 1600px, 100% 100%;
-    background-repeat: repeat-y, repeat-y, repeat-y, no-repeat;
+      radial-gradient(45% 420px at 20% 300px, rgba(47, 138, 140, 0.22), transparent 70%),
+      radial-gradient(40% 380px at 80% 1000px, rgba(22, 90, 96, 0.45), transparent 70%),
+      linear-gradient(180deg, #08262b 0%, #0a2c31 50%, #08262b 100%);
+    background-size: 100% 1400px, 100% 1400px, 100% 100%;
+    background-repeat: repeat-y, repeat-y, no-repeat;
   }
-  /* Painterly water: layered gradients like the dark green oil-painting refs */
-  .water {
-    background:
-      radial-gradient(60% 40% at 20% 15%, rgba(63, 143, 120, 0.35), transparent 70%),
-      radial-gradient(50% 45% at 85% 60%, rgba(31, 90, 75, 0.55), transparent 70%),
-      radial-gradient(70% 50% at 40% 90%, rgba(17, 52, 44, 0.9), transparent 70%),
-      linear-gradient(160deg, #11342c 0%, #0b241f 45%, #071a16 100%);
-  }
-  .caustics {
+  .shimmer {
     background-image:
-      radial-gradient(closest-side, rgba(220, 240, 225, 0.08), transparent),
-      radial-gradient(closest-side, rgba(220, 240, 225, 0.06), transparent);
-    background-size: 220px 140px, 340px 220px;
-    background-position: 0 0, 90px 60px;
-    mix-blend-mode: screen;
+      radial-gradient(closest-side, rgba(216, 238, 234, 0.07), transparent),
+      radial-gradient(closest-side, rgba(216, 238, 234, 0.05), transparent);
+    background-size: 260px 170px, 380px 240px;
+    background-position: 0 0, 120px 80px;
+    animation: shimmer 40s linear infinite;
   }
-  .stone-ledge {
+  .stone-slab {
     background:
-      radial-gradient(40% 60% at 15% 30%, rgba(255, 255, 255, 0.35), transparent 70%),
-      radial-gradient(30% 50% at 70% 70%, rgba(120, 100, 70, 0.18), transparent 70%),
-      linear-gradient(180deg, #efe5d1, #dccbaa);
+      radial-gradient(40% 60% at 15% 25%, rgba(255, 255, 255, 0.45), transparent 70%),
+      linear-gradient(170deg, #f1ede5, #dcd6c8);
   }
-  .lilypad {
-    @apply relative block text-pond-900 transition-[filter] duration-300;
-    filter: drop-shadow(0 18px 22px rgba(3, 14, 11, 0.55));
-  }
-  .lilypad:hover, .lilypad:focus-visible { filter: drop-shadow(0 26px 30px rgba(3, 14, 11, 0.65)); }
-  .lilypad:focus-visible { outline: 2px dashed #e9a3b5; outline-offset: 8px; border-radius: 50%; }
-  .pebble { @apply inline-block rounded-full px-3 py-1 text-sm bg-stone-light/90 text-pond-900; }
-  .ripple-ring { @apply pointer-events-none absolute rounded-full border border-stone-light/50; }
+  .lilypad { @apply relative block rounded-full text-pond-900 transition-transform duration-300 ease-out; filter: drop-shadow(0 16px 20px rgba(3, 14, 16, 0.5)); }
+  .lilypad:hover { transform: translateY(-6px); }
+  .pill { @apply inline-block rounded-full bg-stone-light px-3 py-1 text-sm font-semibold text-pond-900; }
+  .label { @apply text-sm font-semibold uppercase tracking-[0.14em] text-pond-200; }
+  .btn { @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors; }
 }
 
-#smooth-wrapper { overflow: hidden; }
-.current { stroke-dasharray: 60 140; }
+@keyframes shimmer { to { background-position: 260px 170px, 500px 320px; } }
 
+/* Pause motion button and reduced-motion visitors */
+.motion-paused .shimmer { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  #smooth-wrapper { overflow: visible; }
+  html { scroll-behavior: auto; }
+  .shimmer { animation: none; }
+  .lilypad { transition: none; }
 }
