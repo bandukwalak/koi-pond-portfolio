@@ -1,0 +1,13 @@
+{
+  "name": "koi-pond-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Khadeeja Bandukwala's koi pond portfolio",
+  "scripts": {
+    "build": "rm -rf public && mkdir -p public && cp -r index.html js assets public/ && tailwindcss -i src/input.css -o public/dist/styles.css --minify && python3 scripts/make_readme_svgs.py public/readme",
+    "dev": "tailwindcss -i src/input.css -o dist/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
