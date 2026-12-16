@@ -116,9 +116,9 @@ b.append('<rect x="40" y="58" width="560" height="324" rx="28" fill="#061d21" fi
 b.append(f'<text x="80" y="122" fill="#a9d6d0" font-family="{SANS}" font-weight="700" font-size="18">bioinformatics · genomics · clinical data</text>')
 b.append(f'<text x="76" y="200" fill="#f1ede5" font-family="{SERIF}" font-style="italic" font-size="68">Khadeeja</text>')
 b.append(f'<text x="76" y="270" fill="#f5b331" font-family="{SERIF}" font-style="italic" font-size="68">Bandukwala</text>')
-b.append(f'<text x="80" y="320" fill="#f1ede5" font-family="{SANS}" font-weight="500" font-size="19">Bioinformatics M.S. candidate</text>')
+b.append(f'<text x="80" y="320" fill="#f1ede5" font-family="{SANS}" font-weight="500" font-size="19">Incoming Bioinformatics M.S. student</text>')
 b.append(f'<text x="80" y="348" fill="#f1ede5" font-family="{SANS}" font-weight="500" font-size="19">@ Georgetown University</text>')
-save("pond-banner.svg", svg(W, H, "".join(b), "Koi pond banner: Khadeeja Bandukwala, Bioinformatics M.S. candidate at Georgetown University"))
+save("pond-banner.svg", svg(W, H, "".join(b), "Koi pond banner: Khadeeja Bandukwala, incoming Bioinformatics M.S. student at Georgetown University"))
 
 # ---------------- Lily pad projects ----------------
 def wrap(text, n):
@@ -183,18 +183,18 @@ for i, (cat, tools) in enumerate(skills):
 save("skills-lotus.svg", svg(W, H, "".join(sk), "Technical skills: " + "; ".join(f"{c}: {', '.join(t)}" for c, t in skills)))
 
 # ---------------- Education ----------------
-W, H = 1200, 320
+W, H = 1200, 344
 ed = [water(W, H, 20),
       f'<text x="44" y="58" fill="#a9d6d0" font-family="{SANS}" font-weight="700" font-size="15" letter-spacing="2">EDUCATION</text>',
       f'<text x="44" y="106" fill="#f1ede5" font-family="{SERIF}" font-style="italic" font-size="42">Stepping stones.</text>']
-def stone(x, y, kicker, title, sub):
-    shape = f'<path d="M{x},{y+64} C{x},{y+12} {x+80},{y-4} {x+260},{y} C{x+440},{y+6} {x+520},{y+40} {x+510},{y+86} C{x+500},{y+140} {x+400},{y+160} {x+240},{y+156} C{x+90},{y+152} {x},{y+124} {x},{y+64} Z" fill="url(#stoneFill)" filter="url(#soft)"/>'
+def stone(x, y, kicker, title, subs):
+    shape = f'<path d="M{x},{y+64} C{x},{y+12} {x+80},{y-4} {x+260},{y} C{x+440},{y+6} {x+520},{y+40} {x+510},{y+86} C{x+500},{y+160} {x+400},{y+184} {x+240},{y+180} C{x+90},{y+176} {x},{y+144} {x},{y+64} Z" fill="url(#stoneFill)" filter="url(#soft)"/>'
     return (shape + f'<text x="{x+50}" y="{y+50}" fill="#165a60" font-family="{SANS}" font-weight="700" font-size="13" letter-spacing="1">{escape(kicker.upper())}</text>'
             f'<text x="{x+50}" y="{y+92}" fill="#061d21" font-family="{SERIF}" font-style="italic" font-size="34">{escape(title)}</text>'
-            f'<text x="{x+50}" y="{y+122}" fill="#0c3238" font-family="{SANS}" font-weight="500" font-size="16">{escape(sub)}</text>')
-ed.append(stone(50, 136, "Virginia Commonwealth University · Dec 2026", "B.S. Bioinformatics", "Genomic Sciences · Minor in Biology · GPA 3.8"))
-ed.append(stone(630, 136, "Georgetown University · Next", "M.S. Bioinformatics", "Candidate"))
-save("education-stones.svg", svg(W, H, "".join(ed), "Education: B.S. Bioinformatics, Virginia Commonwealth University, Dec 2026, Genomic Sciences track, Minor in Biology, GPA 3.8. M.S. Bioinformatics candidate, Georgetown University."))
+            + "".join(f'<text x="{x+50}" y="{y+118+i*22}" fill="#0c3238" font-family="{SANS}" font-weight="500" font-size="16">{escape(s)}</text>' for i, s in enumerate(subs)))
+ed.append(stone(50, 136, "Virginia Commonwealth University · Dec 2026", "B.S. Bioinformatics", ["Genomic Sciences track · GPA 3.7", "Minors: Biology, Chemistry, Data Science"]))
+ed.append(stone(630, 136, "Georgetown University · Starts Jan 2027", "M.S. Bioinformatics", ["Incoming master's student"]))
+save("education-stones.svg", svg(W, H, "".join(ed), "Education: B.S. Bioinformatics, Virginia Commonwealth University, Dec 2026, Genomic Sciences track, GPA 3.7, minors in Biology, Chemistry and Data Science. M.S. Bioinformatics at Georgetown University, starting January 2027."))
 
 # ---------------- Divider ----------------
 W, H = 1200, 100
