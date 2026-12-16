@@ -3,12 +3,23 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { @apply bg-pond-950 text-stone-light font-body antialiased; }
+  body { @apply bg-pond-900 text-stone-light font-body antialiased; }
+  /* Soft, rounded Fraunces stands in for Cooper BT; ignored when the real font is installed */
+  .font-display { font-variation-settings: "SOFT" 100, "WONK" 0; }
   ::selection { background: #e9a3b5; color: #0b241f; }
 }
 
 @layer components {
+  /* One continuous pond: painterly pools of light repeat down the whole page */
+  .pond-bg {
+    background:
+      radial-gradient(45% 420px at 18% 260px, rgba(63, 143, 120, 0.32), transparent 70%),
+      radial-gradient(40% 380px at 82% 820px, rgba(31, 90, 75, 0.55), transparent 70%),
+      radial-gradient(50% 360px at 35% 1350px, rgba(63, 143, 120, 0.18), transparent 70%),
+      linear-gradient(180deg, #11342c 0%, #0d2b24 35%, #0b241f 70%, #0d2b24 100%);
+    background-size: 100% 1600px, 100% 1600px, 100% 1600px, 100% 100%;
+    background-repeat: repeat-y, repeat-y, repeat-y, no-repeat;
+  }
   /* Painterly water: layered gradients like the dark green oil-painting refs */
   .water {
     background:
@@ -41,6 +52,9 @@
   .ripple-ring { @apply pointer-events-none absolute rounded-full border border-stone-light/50; }
 }
 
+#smooth-wrapper { overflow: hidden; }
+.current { stroke-dasharray: 60 140; }
+
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  #smooth-wrapper { overflow: visible; }
 }
