@@ -189,7 +189,7 @@ def stone(x, y, kicker, title, subs):
             f'<text x="{x+50}" y="{y+92}" fill="#061d21" font-family="{SERIF}" font-style="italic" font-size="34">{escape(title)}</text>'
             + "".join(f'<text x="{x+50}" y="{y+118+i*22}" fill="#0c3238" font-family="{SANS}" font-weight="500" font-size="16">{escape(s)}</text>' for i, s in enumerate(subs)))
 ed.append(stone(50, 28, "Virginia Commonwealth University · Dec 2026", "B.S. Bioinformatics", ["Genomic Sciences track · GPA 3.7", "Minors: Biology, Chemistry, Data Science"]))
-ed.append(stone(630, 28, "Georgetown University · Starts Jan 2027", "M.S. Bioinformatics", ["Incoming master's student"]))
+ed.append(stone(630, 28, "Georgetown University · Starts Jan 2027", "M.S. Bioinformatics", ["Incoming Master's student"]))
 save("education-stones.svg", svg(W, H, "".join(ed), "Education: B.S. Bioinformatics, Virginia Commonwealth University, Dec 2026, Genomic Sciences track, GPA 3.7, minors in Biology, Chemistry and Data Science. M.S. Bioinformatics at Georgetown University, starting January 2027."))
 
 # ---------------- Divider ----------------
