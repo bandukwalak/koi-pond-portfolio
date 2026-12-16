@@ -1,0 +1,11 @@
+---
+description: Context for editing the koi pond portfolio
+alwaysApply: true
+---
+- Static site: index.html + js/main.js, styled with Tailwind CSS v3 (src/input.css, tailwind.config.js) and animated with GSAP 3.12.5 (MotionPathPlugin, ScrollTrigger) from jsdelivr.
+- Theme: dark green painterly koi pond. Colors live in tailwind.config.js (pond, pad, stone, koi, lotus). Fonts: Cormorant Garamond (display), Karla (body).
+- Sections: hero pond with swimming koi, About (stone ledge), Projects (each lily pad is a project), Skills (lotus blossoms), Education (stepping stones), Contact.
+- To add a project, copy one `<li class="pad-wrap">` block in index.html, then add a matching pad_card(...) line in scripts/make_readme_svgs.py so the GitHub README stays in sync.
+- Respect prefers-reduced-motion: every animation in js/main.js is skipped when it is set.
+- Local dev: `npm install`, `npm run dev` (watches Tailwind into dist/), open index.html. Vercel runs `npm run build` and serves public/.
+- scripts/make_readme_svgs.py writes the animated SVGs used by the GitHub profile README to public/readme/ (served at /readme/*.svg).
