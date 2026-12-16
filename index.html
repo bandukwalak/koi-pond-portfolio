@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Khadeeja Bandukwala — Koi Pond</title>
+  <meta name="description" content="Khadeeja Bandukwala, bioinformatics M.S. candidate at Georgetown University. Projects, skills, education and contact, set in a koi pond." />
+  <link rel="icon" href="assets/koi-favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dist/styles.css" />
+</head>
+<body class="overflow-x-hidden">
+
+  <!-- Shared koi drawings (top view, facing right) -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <defs>
+      <clipPath id="koiBodyClip">
+        <path d="M26,24 C42,15 70,9 92,11 C108,13 117,19 117,24 C117,29 108,35 92,37 C70,39 42,33 26,24 Z" />
+      </clipPath>
+      <radialGradient id="koiShade" cx="70%" cy="40%" r="70%">
+        <stop offset="0" stop-color="#fff" stop-opacity="0.35" />
+        <stop offset="1" stop-color="#000" stop-opacity="0.12" />
+      </radialGradient>
+    </defs>
+
+    <symbol id="koi-tail" viewBox="0 0 120 48">
+      <path d="M30,24 C18,14 8,4 1,2 C6,12 8,18 7,24 C8,30 6,36 1,46 C8,44 18,34 30,24 Z" fill="#f6efe3" fill-opacity="0.75" />
+      <path d="M28,24 C18,17 10,10 4,6 M28,24 C18,31 10,38 4,42 M28,24 L6,24" stroke="#fff" stroke-opacity="0.5" stroke-width="0.6" fill="none" />
+    </symbol>
+
+    <symbol id="koi-kohaku" viewBox="0 0 120 48">
+      <path d="M86,13 C90,4 98,2 102,3 C99,8 96,12 92,15 Z" fill="#f6efe3" fill-opacity="0.7" />
+      <path d="M86,35 C90,44 98,46 102,45 C99,40 96,36 92,33 Z" fill="#f6efe3" fill-opacity="0.7" />
+      <path d="M26,24 C42,15 70,9 92,11 C108,13 117,19 117,24 C117,29 108,35 92,37 C70,39 42,33 26,24 Z" fill="#f6efe3" />
+      <g clip-path="url(#koiBodyClip)" fill="#d8452b">
+        <path d="M94,12 C104,12 112,18 110,25 C106,30 98,30 94,26 C90,22 90,15 94,12 Z" />
+        <path d="M56,10 C66,8 76,12 74,22 C70,30 60,28 54,22 C50,17 51,12 56,10 Z" />
+        <path d="M36,22 C40,17 48,18 48,24 C47,30 40,31 36,26 Z" />
+      </g>
+      <path d="M26,24 C42,15 70,9 92,11 C108,13 117,19 117,24 C117,29 108,35 92,37 C70,39 42,33 26,24 Z" fill="url(#koiShade)" />
+      <circle cx="108" cy="19.5" r="1.2" fill="#1b1b1b" /><circle cx="108" cy="28.5" r="1.2" fill="#1b1b1b" />
+    </symbol>
+
+    <symbol id="koi-tancho" viewBox="0 0 120 48">
+      <path d="M86,13 C90,4 98,2 102,3 C99,8 96,12 92,15 Z" fill="#f6efe3" fill-opacity="0.7" />
+      <path d="M86,35 C90,44 98,46 102,45 C99,40 96,36 92,33 Z" fill="#f6efe3" fill-opacity="0.7" />
+      <path d="M26,24 C42,15 70,9 92,11 C108,13 117,19 117,24 C117,29 108,35 92,37 C70,39 42,33 26,24 Z" fill="#f8f3ea" />
+      <circle cx="100" cy="24" r="6.5" fill="#d8452b" />
+      <path d="M26,24 C42,15 70,9 92,11 C108,13 117,19 117,24 C117,29 108,35 92,37 C70,39 42,33 26,24 Z" fill="url(#koiShade)" />
+      <circle cx="108" cy="19.5" r="1.2" fill="#1b1b1b" /><circle cx="108" cy="28.5" r="1.2" fill="#1b1b1b" />
+    </symbol>
+
+    <symbol id="koi-ogon" viewBox="0 0 120 48">
+      <path d="M86,13 C90,4 98,2 102,3 C99,8 96,12 92,15 Z" fill="#f2a15a" fill-opacity="0.75" />
+      <path d="M86,35 C90,44 98,46 102,45 C99,40 96,36 92,33 Z" fill="#f2a15a" fill-opacity="0.75" />
+      <path d="M26,24 C42,15 70,9 92,11 C108,13 117,19 117,24 C117,29 108,35 92,37 C70,39 42,33 26,24 Z" fill="#e8742f" />
+      <path d="M26,24 C42,15 70,9 92,11 C108,13 117,19 117,24 C117,29 108,35 92,37 C70,39 42,33 26,24 Z" fill="url(#koiShade)" />
+      <circle cx="108" cy="19.5" r="1.2" fill="#1b1b1b" /><circle cx="108" cy="28.5" r="1.2" fill="#1b1b1b" />
+    </symbol>
+
+    <symbol id="koi-sanke" viewBox="0 0 120 48">
+      <path d="M86,13 C90,4 98,2 102,3 C99,8 96,12 92,15 Z" fill="#f6efe3" fill-opacity="0.7" />
+      <path d="M86,35 C90,44 98,46 102,45 C99,40 96,36 92,33 Z" fill="#f6efe3" fill-opacity="0.7" />
+      <path d="M26,24 C42,15 70,9 92,11 C108,13 117,19 117,24 C117,29 108,35 92,37 C70,39 42,33 26,24 Z" fill="#f6efe3" />
+      <g clip-path="url(#koiBodyClip)">
+        <path d="M80,8 C92,8 100,16 96,26 C90,32 80,28 76,22 C73,16 74,10 80,8 Z" fill="#d8452b" />
+        <path d="M44,12 C54,10 62,16 58,24 C52,30 44,26 42,20 Z" fill="#d8452b" />
+        <circle cx="66" cy="28" r="4" fill="#1f1d1b" /><circle cx="38" cy="26" r="2.5" fill="#1f1d1b" />
+      </g>
+      <path d="M26,24 C42,15 70,9 92,11 C108,13 117,19 117,24 C117,29 108,35 92,37 C70,39 42,33 26,24 Z" fill="url(#koiShade)" />
+      <circle cx="108" cy="19.5" r="1.2" fill="#1b1b1b" /><circle cx="108" cy="28.5" r="1.2" fill="#1b1b1b" />
+    </symbol>
+
+    <!-- Lily pad with its notch, used behind every project -->
+    <symbol id="lilypad" viewBox="0 0 200 200">
+      <radialGradient id="padFill" cx="45%" cy="40%" r="65%">
+        <stop offset="0" stop-color="#a9c886" />
+        <stop offset="0.7" stop-color="#6f9a55" />
+        <stop offset="1" stop-color="#4f7a3f" />
+      </radialGradient>
+      <radialGradient id="padGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#d9e8c2" stop-opacity="0.55" />
+        <stop offset="1" stop-color="#d9e8c2" stop-opacity="0" />
+      </radialGradient>
+      <path d="M174.6,160.4 L146.7,146.7 L160.4,174.6 A96,96 0 1 1 174.6,160.4 Z" fill="url(#padFill)" />
+      <g stroke="#3f6431" stroke-opacity="0.35" stroke-width="1.1" fill="none">
+        <path d="M100,100 L4,100 M100,100 L30,32 M100,100 L100,196 M100,100 L196,92 M100,100 L32,168 M100,100 L170,30 M100,100 L100,4" />
+      </g>
+      <ellipse cx="100" cy="100" rx="70" ry="58" fill="url(#padGlow)" />
+      <ellipse cx="58" cy="52" rx="22" ry="8" fill="#fff" fill-opacity="0.14" transform="rotate(-35 58 52)" />
+    </symbol>
+
+    <symbol id="lotus" viewBox="0 0 120 90">
+      <g fill="#e9a3b5" stroke="#c96f88" stroke-width="0.8">
+        <path d="M60,78 C30,76 8,62 4,46 C22,48 42,58 60,78 Z" />
+        <path d="M60,78 C90,76 112,62 116,46 C98,48 78,58 60,78 Z" />
+        <path d="M60,78 C38,64 26,40 30,20 C46,32 58,54 60,78 Z" />
+        <path d="M60,78 C82,64 94,40 90,20 C74,32 62,54 60,78 Z" />
+        <path d="M60,78 C50,58 50,26 60,6 C70,26 70,58 60,78 Z" fill="#f2c2cf" />
+      </g>
+      <ellipse cx="60" cy="70" rx="12" ry="5" fill="#e2b04a" />
+    </symbol>
+  </svg>
+
+  <!-- Nav -->
+  <header class="fixed inset-x-0 top-0 z-40 bg-pond-950/70 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-8" aria-label="Main">
+      <a href="#top" class="font-display text-2xl font-semibold tracking-wide text-stone-light">K<span class="text-lotus">·</span>B</a>
+      <ul class="hidden gap-6 text-sm uppercase tracking-[0.18em] text-stone-light/80 sm:flex">
+        <li><a class="hover:text-lotus" href="#about">About</a></li>
+        <li><a class="hover:text-lotus" href="#projects">Projects</a></li>
+        <li><a class="hover:text-lotus" href="#skills">Skills</a></li>
+        <li><a class="hover:text-lotus" href="#education">Education</a></li>
+        <li><a class="hover:text-lotus" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO: the pond -->
+    <section id="pond" class="water relative h-[100svh] min-h-[560px] overflow-hidden" aria-label="Koi pond">
+      <div class="caustics absolute -inset-[20%]" data-drift></div>
+
+      <svg id="pondSvg" class="absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <!-- swim paths -->
+        <path id="swim1" d="M-150,620 C200,520 420,760 720,640 S1180,380 1600,470" fill="none" />
+        <path id="swim2" d="M1600,240 C1250,330 1050,140 760,240 S260,420 -150,300" fill="none" />
+        <path id="swim3" d="M-150,780 C300,840 600,700 900,780 S1300,860 1600,760" fill="none" />
+        <path id="swim4" d="M1600,600 C1300,520 1100,700 800,560 S300,520 -150,640" fill="none" />
+        <path id="swim5" d="M-150,180 C250,120 520,300 860,200 S1300,120 1600,210" fill="none" />
+
+        <!-- painterly ripple strokes -->
+        <g stroke="#9cc9b6" stroke-opacity="0.12" fill="none" stroke-width="2">
+          <ellipse cx="300" cy="300" rx="180" ry="60" /><ellipse cx="300" cy="300" rx="120" ry="38" />
+          <ellipse cx="1150" cy="640" rx="220" ry="70" /><ellipse cx="1150" cy="640" rx="140" ry="44" />
+        </g>
+
+        <!-- koi -->
+        <g class="koi" data-path="#swim1" data-dur="34"><g class="koi-inner"><use href="#koi-tail" class="koi-tail" width="120" height="48" x="-60" y="-24" /><use href="#koi-kohaku" width="120" height="48" x="-60" y="-24" /></g></g>
+        <g class="koi" data-path="#swim2" data-dur="40"><g class="koi-inner"><use href="#koi-tail" class="koi-tail" width="120" height="48" x="-60" y="-24" /><use href="#koi-ogon" width="120" height="48" x="-60" y="-24" /></g></g>
+        <g class="koi" data-path="#swim3" data-dur="46"><g class="koi-inner"><use href="#koi-tail" class="koi-tail" width="120" height="48" x="-60" y="-24" /><use href="#koi-sanke" width="120" height="48" x="-60" y="-24" /></g></g>
+        <g class="koi" data-path="#swim4" data-dur="38"><g class="koi-inner"><use href="#koi-tail" class="koi-tail" width="120" height="48" x="-60" y="-24" /><use href="#koi-tancho" width="120" height="48" x="-60" y="-24" /></g></g>
+        <g class="koi" data-path="#swim5" data-dur="44"><g class="koi-inner"><use href="#koi-tail" class="koi-tail" width="120" height="48" x="-60" y="-24" /><use href="#koi-kohaku" width="120" height="48" x="-60" y="-24" /></g></g>
+
+        <!-- floating pads and a lotus (scenery) -->
+        <g class="float" opacity="0.95"><use href="#lilypad" x="1080" y="90" width="170" height="170" /></g>
+        <g class="float" opacity="0.9"><use href="#lilypad" x="1210" y="210" width="110" height="110" transform="rotate(40 1265 265)" /></g>
+        <g class="float" opacity="0.92"><use href="#lilypad" x="90" y="640" width="150" height="150" transform="rotate(-25 165 715)" /></g>
+        <g class="float"><use href="#lotus" x="150" y="610" width="110" height="82" /></g>
+        <g class="float" opacity="0.85"><use href="#lilypad" x="620" y="760" width="90" height="90" /></g>
+      </svg>
+
+      <div id="ripples" class="absolute inset-0"></div>
+
+      <div class="pointer-events-none relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-center px-4 sm:px-8">
+        <p class="hero-line mb-4 text-xs uppercase tracking-[0.35em] text-pond-200 sm:text-sm">Bioinformatics · Genomics · Clinical data</p>
+        <h1 class="hero-line font-display text-5xl font-semibold leading-[0.95] text-stone-light sm:text-7xl md:text-8xl">Khadeeja<br /><em class="font-medium text-lotus">Bandukwala</em></h1>
+        <p class="hero-line mt-6 max-w-md text-base text-stone-light/85 sm:text-lg">Bioinformatics M.S. candidate at Georgetown University, turning biological and clinical data into reproducible insight.</p>
+        <p class="hero-line mt-10 text-sm text-pond-200">Tap the water · scroll to wade in ↓</p>
+      </div>
+    </section>
+
+    <!-- ABOUT: the stone ledge -->
+    <section id="about" class="stone-ledge relative text-pond-900">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-8 md:grid-cols-[1fr_1.4fr] md:py-28">
+        <div class="reveal">
+          <p class="text-xs uppercase tracking-[0.3em] text-pond-600">About me</p>
+          <h2 class="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">Data that moves<br />like water.</h2>
+        </div>
+        <div class="reveal space-y-5 text-lg leading-relaxed text-pond-800">
+          <p>I'm a bioinformatics student passionate about turning complex biological and clinical data into reproducible, meaningful insights. My work sits where <strong>genomics, machine learning and data engineering</strong> meet, from cleaning raw biomarker datasets to building NLP-powered clinical tools.</p>
+          <p>I care deeply about <strong>reproducibility and documentation</strong>, and I'm most energized by problems where data can directly improve patient outcomes.</p>
+          <p class="text-base text-pond-600">Research Assistant, VCU Health Kidney-Cardiovascular Lab · BNFOthon 2024 People's Choice Award</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS: lily pads on the water -->
+    <section id="projects" class="water relative overflow-hidden py-24 md:py-32">
+      <div class="caustics absolute -inset-[20%] opacity-70" data-drift></div>
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-8">
+        <div class="reveal mb-14 max-w-xl">
+          <p class="text-xs uppercase tracking-[0.3em] text-pond-200">Projects</p>
+          <h2 class="mt-3 font-display text-4xl font-semibold text-stone-light sm:text-5xl">Each lily pad is a project.</h2>
+          <p class="mt-4 text-stone-light/75">Hover to disturb the water, tap to step onto it.</p>
+        </div>
+
+        <ul class="grid grid-cols-1 justify-items-center gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-2">
+          <li class="pad-wrap">
+            <a class="lilypad pad" href="https://github.com/bandukwalak/glp1r-rnaseq-capstone" target="_blank" rel="noopener">
+              <svg class="h-[min(78vw,300px)] w-[min(78vw,300px)]" viewBox="0 0 200 200" aria-hidden="true"><use href="#lilypad" /></svg>
+              <span class="absolute inset-0 flex flex-col items-center justify-center px-[19%] text-center">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-pond-700">BNFO 420 Capstone</span>
+                <span class="mt-1 font-display text-2xl font-semibold leading-tight">GLP-1R &amp; GIPR Signaling</span>
+                <span class="mt-2 text-sm leading-snug text-pond-800">Bulk RNA-seq of 60 mouse samples with limma differential expression</span>
+                <span class="mt-2 text-xs font-bold text-pond-900">R · limma · Quarto</span>
+              </span>
+            </a>
+          </li>
+          <li class="pad-wrap lg:mt-24">
+            <div class="lilypad pad" tabindex="0">
+              <svg class="h-[min(78vw,300px)] w-[min(78vw,300px)]" viewBox="0 0 200 200" aria-hidden="true"><use href="#lilypad" /></svg>
+              <span class="absolute inset-0 flex flex-col items-center justify-center px-[19%] text-center">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-pond-700">BNFOthon 2024 · People's Choice</span>
+                <span class="mt-1 font-display text-2xl font-semibold leading-tight">TrialMate</span>
+                <span class="mt-2 text-sm leading-snug text-pond-800">NLP chatbot matching patients to ClinicalTrials.gov trials by eligibility and biomarkers</span>
+                <span class="mt-2 text-xs font-bold text-pond-900">Python · NLP · private repo</span>
+              </span>
+            </div>
+          </li>
+          <li class="pad-wrap lg:mt-6">
+            <a class="lilypad pad" href="https://github.com/bandukwalak/stat421groupproject" target="_blank" rel="noopener">
+              <svg class="h-[min(78vw,300px)] w-[min(78vw,300px)]" viewBox="0 0 200 200" aria-hidden="true"><use href="#lilypad" /></svg>
+              <span class="absolute inset-0 flex flex-col items-center justify-center px-[19%] text-center">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-pond-700">STAT 421</span>
+                <span class="mt-1 font-display text-2xl font-semibold leading-tight">Insurance Charge Prediction</span>
+                <span class="mt-2 text-sm leading-snug text-pond-800">Multiple linear regression vs. XGBoost with cross-validation</span>
+                <span class="mt-2 text-xs font-bold text-pond-900">Python · statsmodels · scikit-learn</span>
+              </span>
+            </a>
+          </li>
+          <li class="pad-wrap lg:col-start-1 lg:ml-24">
+            <a class="lilypad pad" href="https://github.com/bandukwalak/masjid-3d-model" target="_blank" rel="noopener">
+              <svg class="h-[min(70vw,250px)] w-[min(70vw,250px)]" viewBox="0 0 200 200" aria-hidden="true"><use href="#lilypad" /></svg>
+              <span class="absolute inset-0 flex flex-col items-center justify-center px-[19%] text-center">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-pond-700">Side project</span>
+                <span class="mt-1 font-display text-xl font-semibold leading-tight">Masjid 3D Model</span>
+                <span class="mt-1 text-sm leading-snug text-pond-800">Interactive model built from floor plans</span>
+              </span>
+            </a>
+          </li>
+          <li class="pad-wrap lg:mt-20 lg:ml-16">
+            <a class="lilypad pad" href="https://github.com/bandukwalak/hifz-tracker" target="_blank" rel="noopener">
+              <svg class="h-[min(70vw,250px)] w-[min(70vw,250px)]" viewBox="0 0 200 200" aria-hidden="true"><use href="#lilypad" /></svg>
+              <span class="absolute inset-0 flex flex-col items-center justify-center px-[19%] text-center">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-pond-700">Side project</span>
+                <span class="mt-1 font-display text-xl font-semibold leading-tight">Hifz Journey Tracker</span>
+                <span class="mt-1 text-sm leading-snug text-pond-800">Offline habit tracker web app</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS: lotus blossoms -->
+    <section id="skills" class="relative overflow-hidden bg-pond-900 py-24 md:py-32">
+      <svg class="pointer-events-none absolute -right-16 top-10 h-64 w-64 opacity-25" viewBox="0 0 200 200" aria-hidden="true"><use href="#lilypad" /></svg>
+      <svg class="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rotate-45 opacity-20" viewBox="0 0 200 200" aria-hidden="true"><use href="#lilypad" /></svg>
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-8">
+        <div class="reveal mb-14 max-w-xl">
+          <p class="text-xs uppercase tracking-[0.3em] text-pond-200">Technical skills</p>
+          <h2 class="mt-3 font-display text-4xl font-semibold text-stone-light sm:text-5xl">What blooms here.</h2>
+        </div>
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+          <article class="bloom reveal flex flex-col items-center text-center">
+            <svg class="lotus-icon h-16 w-20" viewBox="0 0 120 90" aria-hidden="true"><use href="#lotus" /></svg>
+            <h3 class="mt-3 font-display text-2xl font-semibold text-lotus">Languages</h3>
+            <div class="mt-3 flex flex-wrap justify-center gap-2"><span class="pebble">Python</span><span class="pebble">R</span><span class="pebble">SQL</span><span class="pebble">SAS</span></div>
+          </article>
+          <article class="bloom reveal flex flex-col items-center text-center">
+            <svg class="lotus-icon h-16 w-20" viewBox="0 0 120 90" aria-hidden="true"><use href="#lotus" /></svg>
+            <h3 class="mt-3 font-display text-2xl font-semibold text-lotus">Data &amp; ML</h3>
+            <div class="mt-3 flex flex-wrap justify-center gap-2"><span class="pebble">pandas</span><span class="pebble">scikit-learn</span><span class="pebble">Statistical modeling</span><span class="pebble">Feature selection</span></div>
+          </article>
+          <article class="bloom reveal flex flex-col items-center text-center">
+            <svg class="lotus-icon h-16 w-20" viewBox="0 0 120 90" aria-hidden="true"><use href="#lotus" /></svg>
+            <h3 class="mt-3 font-display text-2xl font-semibold text-lotus">Bioinformatics</h3>
+            <div class="mt-3 flex flex-wrap justify-center gap-2"><span class="pebble">limma</span><span class="pebble">BLAST</span><span class="pebble">Phamerator</span><span class="pebble">PECAAN</span><span class="pebble">HPRED</span></div>
+          </article>
+          <article class="bloom reveal flex flex-col items-center text-center">
+            <svg class="lotus-icon h-16 w-20" viewBox="0 0 120 90" aria-hidden="true"><use href="#lotus" /></svg>
+            <h3 class="mt-3 font-display text-2xl font-semibold text-lotus">Workflows</h3>
+            <div class="mt-3 flex flex-wrap justify-center gap-2"><span class="pebble">Git</span><span class="pebble">Reproducible pipelines</span><span class="pebble">Missing data</span><span class="pebble">Outlier detection</span></div>
+          </article>
+          <article class="bloom reveal flex flex-col items-center text-center">
+            <svg class="lotus-icon h-16 w-20" viewBox="0 0 120 90" aria-hidden="true"><use href="#lotus" /></svg>
+            <h3 class="mt-3 font-display text-2xl font-semibold text-lotus">Visualization</h3>
+            <div class="mt-3 flex flex-wrap justify-center gap-2"><span class="pebble">ggplot2</span><span class="pebble">Quarto</span><span class="pebble">Clinical reporting</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION: stepping stones -->
+    <section id="education" class="water relative overflow-hidden py-24 md:py-32">
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-8">
+        <div class="reveal mb-14 max-w-xl">
+          <p class="text-xs uppercase tracking-[0.3em] text-pond-200">Education</p>
+          <h2 class="mt-3 font-display text-4xl font-semibold text-stone-light sm:text-5xl">Stepping stones.</h2>
+        </div>
+        <ol class="relative grid gap-10 md:grid-cols-2 md:gap-16">
+          <li class="stone stone-ledge rounded-[46%_54%_42%_58%/55%_45%_55%_45%] px-10 py-10 text-pond-900 shadow-[0_24px_40px_rgba(3,14,11,0.5)] sm:px-16 sm:py-12">
+            <p class="text-xs uppercase tracking-[0.25em] text-pond-600">Virginia Commonwealth University · Dec 2026</p>
+            <h3 class="mt-2 font-display text-3xl font-semibold">B.S. Bioinformatics</h3>
+            <p class="mt-2 text-pond-800">Genomic Sciences track · Minor in Biology · GPA 3.8</p>
+          </li>
+          <li class="stone stone-ledge rounded-[55%_45%_58%_42%/45%_55%_45%_55%] px-10 py-10 text-pond-900 shadow-[0_24px_40px_rgba(3,14,11,0.5)] sm:px-16 sm:py-12 md:mt-16">
+            <p class="text-xs uppercase tracking-[0.25em] text-pond-600">Georgetown University · Next</p>
+            <h3 class="mt-2 font-display text-3xl font-semibold">M.S. Bioinformatics</h3>
+            <p class="mt-2 text-pond-800">Candidate</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT: the far bank -->
+    <section id="contact" class="stone-ledge text-pond-900">
+      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-8 md:py-28">
+        <p class="reveal text-xs uppercase tracking-[0.3em] text-pond-600">Contact</p>
+        <h2 class="reveal mt-3 font-display text-4xl font-semibold sm:text-6xl">Come sit by the pond.</h2>
+        <p class="reveal mt-4 max-w-lg text-lg text-pond-800">Open to research collaborations, internships and roles in bioinformatics, clinical data science and genomics.</p>
+        <ul class="reveal mt-10 flex flex-wrap gap-4 text-base">
+          <li><a class="inline-flex items-center gap-2 rounded-full bg-pond-900 px-6 py-3 text-stone-light hover:bg-pond-700" href="mailto:khadeeja.bandukwala@gmail.com">khadeeja.bandukwala@gmail.com</a></li>
+          <li><a class="inline-flex items-center gap-2 rounded-full border-2 border-pond-900 px-6 py-3 hover:bg-pond-900 hover:text-stone-light" href="https://www.linkedin.com/in/khadeeja-bandukwala-44540b310" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="inline-flex items-center gap-2 rounded-full border-2 border-pond-900 px-6 py-3 hover:bg-pond-900 hover:text-stone-light" href="https://github.com/bandukwalak" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <p class="pb-8 text-center text-xs text-pond-600">Built with Tailwind CSS and GSAP · hosted on Vercel</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/MotionPathPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
