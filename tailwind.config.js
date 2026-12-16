@@ -19,8 +19,9 @@ module.exports = {
         lotus: { DEFAULT: "#e9a3b5", deep: "#c96f88", gold: "#e2b04a" },
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', "Georgia", "serif"],
-        body: ['"Karla"', "system-ui", "sans-serif"],
+        // Cooper BT / ITC Avant Garde Gothic when installed, free lookalikes otherwise
+        display: ['"Cooper BT"', '"Cooper Lt BT"', '"Cooper Md BT"', '"Cooper Black"', '"Fraunces"', "Georgia", "serif"],
+        body: ['"ITC Avant Garde Gothic"', '"ITC Avant Garde Gothic Std"', '"Avant Garde"', '"AvantGarde Bk BT"', '"Questrial"', "system-ui", "sans-serif"],
       },
     },
   },
