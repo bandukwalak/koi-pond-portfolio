@@ -219,6 +219,16 @@ window.addEventListener("resize", () => {
   }, 150);
 });
 
+/* ---------- Currents flowing down the page ---------- */
+const currents = document.querySelectorAll(".current");
+let flow = 0;
+gsap.ticker.add((time, deltaMs) => {
+  if (paused) return;
+  flow += Math.min(deltaMs / 1000, 0.05);
+  const offset = -(flow * 22 + window.scrollY * 0.4); // always drifting, faster while you scroll
+  currents.forEach((c, i) => { c.style.strokeDashoffset = offset * (1 + i * 0.15); });
+});
+
 /* ---------- Calm scroll reveals: a short fade up, nothing bouncy ---------- */
 if (!reduceMotion) {
   gsap.utils.toArray(".reveal").forEach((node) => {
