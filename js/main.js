@@ -1,7 +1,77 @@
-// Koi pond motion: swimming koi, water ripples, floating lily pads, scroll reveals.
-gsap.registerPlugin(MotionPathPlugin, ScrollTrigger);
+// Koi pond motion: one continuous pond, swimming koi, flowing currents, ripples, scroll reveals.
+gsap.registerPlugin(MotionPathPlugin, ScrollTrigger, ScrollSmoother);
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Smooth, water-like scrolling ---------- */
+const smoother = reduceMotion ? null : ScrollSmoother.create({
+  wrapper: "#smooth-wrapper",
+  content: "#smooth-content",
+  smooth: 1.3,
+  smoothTouch: 0.1,
+});
+
+// nav links glide instead of jumping
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const target = document.querySelector(link.getAttribute("href"));
+    if (!target) return;
+    e.preventDefault();
+    if (smoother) smoother.scrollTo(target, true, "top 64px");
+    else target.scrollIntoView();
+  });
+});
+
+/* ---------- Currents that flow down the whole page ---------- */
+const currents = document.querySelectorAll(".current");
+if (!reduceMotion) {
+  gsap.ticker.add((time) => {
+    const scroll = smoother ? smoother.scrollTop() : window.scrollY;
+    const offset = -(time * 22 + scroll * 0.4); // always drifting, faster while you scroll
+    currents.forEach((c, i) => { c.style.strokeDashoffset = offset * (1 + i * 0.15); });
+  });
+}
+
+/* ---------- A koi that swims down the pond with you ---------- */
+const guide = document.getElementById("guideKoi");
+const content = document.getElementById("smooth-content");
+
+function guidePath() {
+  const w = content.offsetWidth;
+  const top = content.getBoundingClientRect().top;
+  const at = (id, f) => {
+    const r = document.getElementById(id).getBoundingClientRect();
+    return r.top - top + r.height * f;
+  };
+  const left = Math.max(40, w * 0.05);
+  const right = w - left;
+  return [
+    { x: w * 0.55, y: at("pond", 0.82) },
+    { x: right, y: at("about", 0.0) },
+    { x: right, y: at("about", 0.95) },
+    { x: left, y: at("projects", 0.2) },
+    { x: left, y: at("projects", 0.85) },
+    { x: right, y: at("skills", 0.25) },
+    { x: right, y: at("skills", 0.9) },
+    { x: left, y: at("education", 0.3) },
+    { x: w * 0.5, y: at("education", 0.95) },
+    { x: right, y: at("contact", 0.1) },
+  ];
+}
+
+if (reduceMotion) {
+  gsap.set(guide, { autoAlpha: 0 });
+} else {
+  gsap.set(guide, { scale: window.innerWidth < 640 ? 0.6 : 1 });
+  gsap.to(guide, {
+    motionPath: () => ({ path: guidePath(), autoRotate: true, alignOrigin: [0.5, 0.5], curviness: 1.25 }),
+    ease: "none",
+    scrollTrigger: { trigger: content, start: "top top", end: "bottom bottom", scrub: 1.6, invalidateOnRefresh: true },
+  });
+  gsap.fromTo(guide.querySelector(".koi-tail"), { rotation: -16 }, {
+    rotation: 16, transformOrigin: "100% 50%", duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: -1,
+  });
+}
 
 /* ---------- Koi ---------- */
 document.querySelectorAll(".koi").forEach((koi, i) => {
