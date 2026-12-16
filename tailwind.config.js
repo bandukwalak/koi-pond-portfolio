@@ -4,24 +4,26 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // clear teal pond water
         pond: {
-          950: "#071a16",
-          900: "#0b241f",
-          800: "#11342c",
-          700: "#174539",
-          600: "#1f5a4b",
-          400: "#3f8f78",
-          200: "#9cc9b6",
+          950: "#061d21",
+          900: "#08262b",
+          800: "#0c3238",
+          700: "#0f3b42",
+          600: "#165a60",
+          400: "#2f8a8c",
+          200: "#a9d6d0",
+          100: "#d8eeea",
         },
-        pad: { dark: "#4f7a3f", DEFAULT: "#6f9a55", light: "#9dbf7c", vein: "#3f6431" },
-        stone: { dark: "#b9a684", DEFAULT: "#dccbaa", light: "#efe5d1" },
-        koi: { red: "#d8452b", orange: "#e8742f", cream: "#f6efe3" },
-        lotus: { DEFAULT: "#e9a3b5", deep: "#c96f88", gold: "#e2b04a" },
+        pad: { dark: "#3f6f33", DEFAULT: "#5f9b4c", light: "#9cc77f" },
+        stone: { dark: "#a9a395", DEFAULT: "#d9d4c7", light: "#f1ede5" },
+        koi: { orange: "#f0641e", red: "#e0442a", gold: "#f5b331", cream: "#f7f2ea" },
+        lotus: { DEFAULT: "#f2b1c1", deep: "#c96f88" },
       },
       fontFamily: {
-        // Cooper BT / ITC Avant Garde Gothic when installed, free lookalikes otherwise
-        display: ['"Cooper BT"', '"Cooper Lt BT"', '"Cooper Md BT"', '"Cooper Black"', '"Fraunces"', "Georgia", "serif"],
-        body: ['"ITC Avant Garde Gothic"', '"ITC Avant Garde Gothic Std"', '"Avant Garde"', '"AvantGarde Bk BT"', '"Questrial"', "system-ui", "sans-serif"],
+        // The Seasons when installed; DM Serif Display Italic is the free stand-in
+        display: ['"The Seasons"', '"DM Serif Display"', "Georgia", "serif"],
+        body: ['"Montserrat"', "system-ui", "sans-serif"],
       },
     },
   },
