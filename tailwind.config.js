@@ -21,9 +21,9 @@ module.exports = {
         lotus: { DEFAULT: "#f2b1c1", deep: "#c96f88" },
       },
       fontFamily: {
-        // The Seasons when installed; DM Serif Display Italic is the free stand-in
-        display: ['"The Seasons"', '"DM Serif Display"', "Georgia", "serif"],
-        body: ['"Montserrat"', "system-ui", "sans-serif"],
+        // Le Petit Cochon when installed; Grandstander is the free stand-in
+        display: ['"Le Petit Cochon"', '"Le petit cochon"', '"Grandstander"', "system-ui", "sans-serif"],
+        body: ['"Inter"', "system-ui", "sans-serif"],
       },
     },
   },
