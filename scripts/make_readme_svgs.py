@@ -12,15 +12,15 @@ def font(rel):
         return base64.b64encode(f.read()).decode()
 
 FONT_CSS = (
-    "@font-face{font-family:Mont;font-weight:500;src:url(data:font/woff2;base64,%s) format('woff2')}"
-    "@font-face{font-family:Mont;font-weight:700;src:url(data:font/woff2;base64,%s) format('woff2')}"
-    "@font-face{font-family:Serif;font-style:italic;src:url(data:font/woff2;base64,%s) format('woff2')}"
-) % (font("montserrat/files/montserrat-latin-500-normal.woff2"),
-     font("montserrat/files/montserrat-latin-700-normal.woff2"),
-     font("dm-serif-display/files/dm-serif-display-latin-400-italic.woff2"))
+    "@font-face{font-family:Body;font-weight:500;src:url(data:font/woff2;base64,%s) format('woff2')}"
+    "@font-face{font-family:Body;font-weight:700;src:url(data:font/woff2;base64,%s) format('woff2')}"
+    "@font-face{font-family:Display;font-weight:700;src:url(data:font/woff2;base64,%s) format('woff2')}"
+) % (font("inter/files/inter-latin-500-normal.woff2"),
+     font("inter/files/inter-latin-700-normal.woff2"),
+     font("grandstander/files/grandstander-latin-700-normal.woff2"))
 
-SANS = "Mont, Montserrat, 'Segoe UI', Arial, sans-serif"
-SERIF = "Serif, 'DM Serif Display', Georgia, serif"
+SANS = "Body, Inter, 'Segoe UI', Arial, sans-serif"
+SERIF = "Display, 'Le Petit Cochon', Grandstander, sans-serif"
 BODY = "M30,28 C46,17 78,11 104,13 C122,15 134,22 134,28 C134,34 122,41 104,43 C78,45 46,39 30,28 Z"
 FINS = "M98,15 C102,4 112,1 117,2 C113,8 109,13 104,17 Z M98,41 C102,52 112,55 117,54 C113,48 109,43 104,39 Z"
 TAIL = "M34,28 C22,16 10,6 2,3 C7,14 10,21 9,28 C10,35 7,42 2,53 C10,50 22,40 34,28 Z"
@@ -114,8 +114,8 @@ b.append(rocks(W, H, 0.8, left=False))
 b.append('<use href="#leaves" transform="translate(1100,40) scale(1.1)"/><use href="#leaves" transform="translate(1110,300) scale(0.95)"/>')
 b.append('<rect x="40" y="58" width="560" height="324" rx="28" fill="#061d21" fill-opacity="0.78"/>')
 b.append(f'<text x="80" y="122" fill="#a9d6d0" font-family="{SANS}" font-weight="700" font-size="18">bioinformatics · genomics · clinical data</text>')
-b.append(f'<text x="76" y="200" fill="#f1ede5" font-family="{SERIF}" font-style="italic" font-size="68">Khadeeja</text>')
-b.append(f'<text x="76" y="270" fill="#f5b331" font-family="{SERIF}" font-style="italic" font-size="68">Bandukwala</text>')
+b.append(f'<text x="76" y="200" fill="#f1ede5" font-family="{SERIF}" font-weight="700" font-size="68">Khadeeja</text>')
+b.append(f'<text x="76" y="270" fill="#f5b331" font-family="{SERIF}" font-weight="700" font-size="68">Bandukwala</text>')
 b.append(f'<text x="80" y="320" fill="#f1ede5" font-family="{SANS}" font-weight="500" font-size="19">Incoming Bioinformatics M.S. student</text>')
 b.append(f'<text x="80" y="348" fill="#f1ede5" font-family="{SANS}" font-weight="500" font-size="19">@ Georgetown University</text>')
 save("pond-banner.svg", svg(W, H, "".join(b), "Koi pond banner: Khadeeja Bandukwala, incoming Bioinformatics M.S. student at Georgetown University"))
@@ -138,7 +138,7 @@ def pad_card(fname, kicker, title, blurb, tags, delay, kind):
     parts = []
     y += 24
     for ln in t_lines:
-        parts.append(f'<text x="{c}" y="{y}" text-anchor="middle" fill="#061d21" font-family="{SERIF}" font-style="italic" font-size="28">{escape(ln)}</text>'); y += 30
+        parts.append(f'<text x="{c}" y="{y}" text-anchor="middle" fill="#061d21" font-family="{SERIF}" font-weight="700" font-size="28">{escape(ln)}</text>'); y += 30
     y += 2
     for ln in b_lines:
         parts.append(f'<text x="{c}" y="{y}" text-anchor="middle" fill="#0c3238" font-family="{SANS}" font-weight="500" font-size="15">{escape(ln)}</text>'); y += 20
@@ -171,7 +171,7 @@ for i, (cat, tools) in enumerate(skills):
     x = 44 + colw * i + colw / 2
     sk.append(f'<rect x="{x - colw/2 + 8:.0f}" y="30" width="{colw - 16:.0f}" height="270" rx="22" fill="#061d21" fill-opacity="0.5"/>')
     sk.append(f'<use href="#lotus" transform="translate({x - 30:.0f},44) scale(0.5)"/>')
-    sk.append(f'<text x="{x:.0f}" y="120" text-anchor="middle" fill="#f2b1c1" font-family="{SERIF}" font-style="italic" font-size="26">{escape(cat)}</text>')
+    sk.append(f'<text x="{x:.0f}" y="120" text-anchor="middle" fill="#f2b1c1" font-family="{SERIF}" font-weight="700" font-size="26">{escape(cat)}</text>')
     yy = 156
     for t in tools:
         tw = 26 + len(t) * 8.4
@@ -186,7 +186,7 @@ ed = [water(W, H, 20)]
 def stone(x, y, kicker, title, subs):
     shape = f'<path d="M{x},{y+64} C{x},{y+12} {x+80},{y-4} {x+260},{y} C{x+440},{y+6} {x+520},{y+40} {x+510},{y+86} C{x+500},{y+160} {x+400},{y+184} {x+240},{y+180} C{x+90},{y+176} {x},{y+144} {x},{y+64} Z" fill="url(#stoneFill)" filter="url(#soft)"/>'
     return (shape + f'<text x="{x+50}" y="{y+50}" fill="#165a60" font-family="{SANS}" font-weight="700" font-size="13" letter-spacing="1">{escape(kicker.upper())}</text>'
-            f'<text x="{x+50}" y="{y+92}" fill="#061d21" font-family="{SERIF}" font-style="italic" font-size="34">{escape(title)}</text>'
+            f'<text x="{x+50}" y="{y+92}" fill="#061d21" font-family="{SERIF}" font-weight="700" font-size="34">{escape(title)}</text>'
             + "".join(f'<text x="{x+50}" y="{y+118+i*22}" fill="#0c3238" font-family="{SANS}" font-weight="500" font-size="16">{escape(s)}</text>' for i, s in enumerate(subs)))
 ed.append(stone(50, 28, "Virginia Commonwealth University · Dec 2026", "B.S. Bioinformatics", ["Genomic Sciences track · GPA 3.7", "Minors: Biology, Chemistry, Data Science"]))
 ed.append(stone(630, 28, "Georgetown University · Starts Jan 2027", "M.S. Bioinformatics", ["Incoming Master's student"]))
