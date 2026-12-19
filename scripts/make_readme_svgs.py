@@ -116,9 +116,9 @@ b.append('<rect x="40" y="58" width="560" height="324" rx="28" fill="#061d21" fi
 b.append(f'<text x="80" y="122" fill="#a9d6d0" font-family="{SANS}" font-weight="700" font-size="18">bioinformatics · genomics · clinical data</text>')
 b.append(f'<text x="76" y="200" fill="#f1ede5" font-family="{SERIF}" font-weight="700" font-size="68">Khadeeja</text>')
 b.append(f'<text x="76" y="270" fill="#f5b331" font-family="{SERIF}" font-weight="700" font-size="68">Bandukwala</text>')
-b.append(f'<text x="80" y="320" fill="#f1ede5" font-family="{SANS}" font-weight="500" font-size="19">Incoming Bioinformatics M.S. student</text>')
+b.append(f'<text x="80" y="320" fill="#f1ede5" font-family="{SANS}" font-weight="500" font-size="19">Bioinformatics M.S. candidate</text>')
 b.append(f'<text x="80" y="348" fill="#f1ede5" font-family="{SANS}" font-weight="500" font-size="19">@ Georgetown University</text>')
-save("pond-banner.svg", svg(W, H, "".join(b), "Koi pond banner: Khadeeja Bandukwala, incoming Bioinformatics M.S. student at Georgetown University"))
+save("pond-banner.svg", svg(W, H, "".join(b), "Koi pond banner: Khadeeja Bandukwala, Bioinformatics M.S. candidate at Georgetown University"))
 
 # ---------------- Lily pad projects ----------------
 def wrap(text, n):
@@ -189,7 +189,7 @@ def stone(x, y, kicker, title, subs):
             f'<text x="{x+50}" y="{y+92}" fill="#061d21" font-family="{SERIF}" font-weight="700" font-size="34">{escape(title)}</text>'
             + "".join(f'<text x="{x+50}" y="{y+118+i*22}" fill="#0c3238" font-family="{SANS}" font-weight="500" font-size="16">{escape(s)}</text>' for i, s in enumerate(subs)))
 ed.append(stone(50, 28, "Virginia Commonwealth University · Dec 2026", "B.S. Bioinformatics", ["Genomic Sciences track · GPA 3.7", "Minors: Biology, Chemistry, Data Science"]))
-ed.append(stone(630, 28, "Georgetown University · Starts Jan 2027", "M.S. Bioinformatics", ["Incoming Master's student"]))
+ed.append(stone(630, 28, "Georgetown University · Starts Jan 2027", "M.S. Bioinformatics", ["M.S. candidate"]))
 save("education-stones.svg", svg(W, H, "".join(ed), "Education: B.S. Bioinformatics, Virginia Commonwealth University, Dec 2026, Genomic Sciences track, GPA 3.7, minors in Biology, Chemistry and Data Science. M.S. Bioinformatics at Georgetown University, starting January 2027."))
 
 # ---------------- Divider ----------------
