@@ -5,7 +5,8 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body { @apply bg-pond-900 text-stone-light font-body font-medium antialiased; }
-  h1, h2, h3 { @apply font-display italic font-normal; letter-spacing: 0.005em; }
+  h1, h2, h3 { @apply font-display font-bold; }
+  .font-display { font-synthesis: none; }
   ::selection { background: #f5b331; color: #08262b; }
   :focus-visible { outline: 3px solid #f5b331; outline-offset: 3px; }
 }
